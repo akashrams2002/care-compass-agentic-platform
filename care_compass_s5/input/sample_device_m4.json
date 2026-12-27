@@ -1,0 +1,66 @@
+
+{
+  "request_id": "REQ-DEVICE-001",
+  "explanation_id": "EXP-DEVICE-001",
+  "domain": "DEVICE",
+
+  "source_agent": {
+    "agent_id": "M4",
+    "agent_name": "Failure Risk Agent"
+  },
+
+  "decision": {
+    "decision_id": "DEC-DEVICE-001",
+    "decision_type": "risk_assessment",
+    "decision_label": "Device Failure Risk",
+    "decision_value": "HIGH"
+  },
+
+  "contributing_factors": [
+    {
+      "factor_id": "DF001",
+      "description": "Elevated device temperature",
+      "value": "HIGH",
+      "evidence_ids": ["DEV001"]
+    },
+    {
+      "factor_id": "DF002",
+      "description": "Battery health deterioration",
+      "value": "DEGRADED",
+      "evidence_ids": ["DEV002"]
+    }
+  ],
+
+  "evidence": [
+    {
+      "evidence_id": "DEV001",
+      "source_id": "DSRC001",
+      "source_type": "device_telemetry",
+      "description": "Illustrative temperature telemetry record"
+    },
+    {
+      "evidence_id": "DEV002",
+      "source_id": "DSRC002",
+      "source_type": "device_health_record",
+      "description": "Illustrative battery health record"
+    }
+  ],
+
+  "confidence": {
+    "score": 0.87,
+    "level": "HIGH",
+    "explanation": "Illustrative confidence metadata"
+  },
+
+  "warnings": [],
+
+  "user_context": {
+    "user_role": "device_operator",
+    "language": "en"
+  },
+
+  "caller": {
+    "component_id": "C2",
+    "request_purpose": "Explain device failure risk"
+  }
+}

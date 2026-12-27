@@ -1,0 +1,110 @@
+C:\Users\Swarnendu Kumar Basu\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.2.3) or chardet (7.4.3)/charset_normalizer (3.4.0) doesn't match a supported version!
+  warnings.warn(
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Swarnendu Kumar Basu\AppData\Local\Programs\Python\Python313\python.exe
+rootdir: C:\Users\Swarnendu Kumar Basu\Desktop\care_compass_c2
+plugins: anyio-4.16.0, langsmith-0.16.8
+collecting ... collected 20 items
+
+tests/test_mock_agent.py::test_mock_agent_creation PASSED                [  5%]
+tests/test_mock_agent.py::test_mock_agent_executes_successfully PASSED   [ 10%]
+tests/test_mock_agent.py::test_mock_agent_returns_structured_output PASSED [ 15%]
+tests/test_mock_agent.py::test_mock_agent_preserves_input FAILED         [ 20%]
+tests/test_mock_agent.py::test_mock_agent_has_execution_id PASSED        [ 25%]
+tests/test_mock_agent.py::test_mock_agent_has_timestamps PASSED          [ 30%]
+tests/test_mock_agent.py::test_mock_agent_rejects_shared_service FAILED  [ 35%]
+tests/test_mock_agent.py::test_mock_factory_rejects_shared_service PASSED [ 40%]
+tests/test_mock_agent.py::test_mock_agent_supports_ai_agents PASSED      [ 45%]
+tests/test_mock_agent.py::test_multiple_executions_have_unique_ids PASSED [ 50%]
+tests/test_sequential_executor.py::test_sequential_group_executes_successfully PASSED [ 55%]
+tests/test_sequential_executor.py::test_execution_order_is_preserved PASSED [ 60%]
+tests/test_sequential_executor.py::test_previous_outputs_are_passed_forward PASSED [ 65%]
+tests/test_sequential_executor.py::test_execution_results_are_structured PASSED [ 70%]
+tests/test_sequential_executor.py::test_non_sequential_group_is_rejected PASSED [ 75%]
+tests/test_sequential_executor.py::test_missing_group_id_is_rejected PASSED [ 80%]
+tests/test_sequential_executor.py::test_empty_agent_list_is_rejected PASSED [ 85%]
+tests/test_sequential_executor.py::test_missing_agent_reference_is_rejected FAILED [ 90%]
+tests/test_sequential_executor.py::test_initial_input_is_preserved PASSED [ 95%]
+tests/test_sequential_executor.py::test_result_contains_no_stopped_agent PASSED [100%]
+
+================================== FAILURES ===================================
+_______________________ test_mock_agent_preserves_input _______________________
+
+    def test_mock_agent_preserves_input():
+    
+        definition = agent_registry.resolve_execution_agent(
+            "DEVICE",
+            "M2"
+        )
+    
+        agent = MockAgent(definition)
+    
+        input_data = {
+            "device_id": "DEV-200",
+            "alarm": "HIGH_TEMPERATURE"
+        }
+    
+        result = agent.execute(
+            MockAgentContext(
+                input_data=input_data
+            )
+        )
+    
+        assert result.input_data == input_data
+    
+>       assert result.output["received_input_keys"] == [
+            "alarm",
+            "device_id"
+        ]
+E       AssertionError: assert ['device_id', 'alarm'] == ['alarm', 'device_id']
+E         
+E         At index 0 diff: 'device_id' != 'alarm'
+E         
+E         Full diff:
+E           [
+E         +     'device_id',
+E               'alarm',
+E         -     'device_id',
+E           ]
+
+tests\test_mock_agent.py:119: AssertionError
+___________________ test_mock_agent_rejects_shared_service ____________________
+
+    def test_mock_agent_rejects_shared_service():
+    
+        service = agent_registry.resolve(
+            "SHARED",
+            "C3"
+        )
+    
+>       with pytest.raises(MockAgentError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'app.agents.mock_agent.MockAgentError'>
+
+tests\test_mock_agent.py:168: Failed
+__________________ test_missing_agent_reference_is_rejected ___________________
+
+executor = <app.supervisor.sequential_executor.SequentialExecutor object at 0x000001C9FCD86B50>
+
+    def test_missing_agent_reference_is_rejected(
+        executor
+    ):
+    
+        group = {
+            "group_id": "TEST_G1",
+            "mode": "sequential",
+            "agents": [
+                {"agent_id": "UNKNOWN", "demo": "CARE"}
+            ],
+        }
+    
+>       with pytest.raises(Exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'Exception'>
+
+tests\test_sequential_executor.py:175: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_mock_agent.py::test_mock_agent_preserves_input - AssertionE...
+FAILED tests/test_mock_agent.py::test_mock_agent_rejects_shared_service - Fai...
+FAILED tests/test_sequential_executor.py::test_missing_agent_reference_is_rejected
+======================== 3 failed, 17 passed in 0.30s =========================

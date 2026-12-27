@@ -1,0 +1,198 @@
+
+{
+  "workflows": {
+    "SCN1": {
+      "demo": "CARE",
+      "workflow_name": "Storm Disruption",
+      "description": "Assess storm-related supply and operational disruption and its impact on hospitals and patients.",
+      "execution_groups": [
+        {
+          "group_id": "SCN1_G1",
+          "mode": "parallel",
+          "agents": [
+            {"agent_id": "S2", "demo": "SHARED"},
+            {"agent_id": "S4", "demo": "CARE"},
+            {"agent_id": "S3", "demo": "CARE"}
+          ]
+        },
+        {
+          "group_id": "SCN1_G2",
+          "mode": "sequential",
+          "agents": [
+            {"agent_id": "H1", "demo": "CARE"},
+            {"agent_id": "H4", "demo": "CARE"}
+          ]
+        }
+      ]
+    },
+    "SCN2": {
+      "demo": "CARE",
+      "workflow_name": "Missed Therapy",
+      "description": "Assess missed therapy sessions, patient adherence and suitable follow-up care.",
+      "execution_groups": [
+        {
+          "group_id": "SCN2_G1",
+          "mode": "parallel",
+          "agents": [
+            {"agent_id": "H2", "demo": "CARE"},
+            {"agent_id": "H1", "demo": "CARE"}
+          ]
+        },
+        {
+          "group_id": "SCN2_G2",
+          "mode": "sequential",
+          "agents": [
+            {"agent_id": "H4", "demo": "CARE"},
+            {"agent_id": "H6", "demo": "CARE"},
+            {"agent_id": "H5", "demo": "CARE"}
+          ]
+        }
+      ]
+    },
+    "SCN3": {
+      "demo": "DEVICE",
+      "workflow_name": "Device Failure",
+      "description": "Analyze device identity, health, alarms and failure risk before coordinating service.",
+      "execution_groups": [
+        {
+          "group_id": "SCN3_G1",
+          "mode": "parallel",
+          "agents": [
+            {"agent_id": "M1", "demo": "DEVICE"},
+            {"agent_id": "M2", "demo": "DEVICE"},
+            {"agent_id": "M6", "demo": "DEVICE"}
+          ]
+        },
+        {
+          "group_id": "SCN3_G2",
+          "mode": "parallel",
+          "agents": [
+            {"agent_id": "M4", "demo": "DEVICE"},
+            {"agent_id": "S3", "demo": "DEVICE"}
+          ]
+        },
+        {
+          "group_id": "SCN3_G3",
+          "mode": "sequential",
+          "agents": [
+            {"agent_id": "M5", "demo": "DEVICE"}
+          ]
+        }
+      ]
+    },
+    "SCN4": {
+      "demo": "DEVICE",
+      "workflow_name": "Device Recall",
+      "description": "Identify recalled devices, assess patient exposure and coordinate corrective action.",
+      "execution_groups": [
+        {
+          "group_id": "SCN4_G1",
+          "mode": "parallel",
+          "agents": [
+            {"agent_id": "M1", "demo": "DEVICE"},
+            {"agent_id": "M3", "demo": "DEVICE"},
+            {"agent_id": "S1", "demo": "SHARED"}
+          ]
+        },
+        {
+          "group_id": "SCN4_G2",
+          "mode": "parallel",
+          "agents": [
+            {"agent_id": "H3", "demo": "CARE"},
+            {"agent_id": "H1", "demo": "CARE"}
+          ]
+        },
+        {
+          "group_id": "SCN4_G3",
+          "mode": "sequential",
+          "agents": [
+            {"agent_id": "H4", "demo": "CARE"},
+            {"agent_id": "H5", "demo": "CARE"},
+            {"agent_id": "M5", "demo": "DEVICE"}
+          ]
+        }
+      ]
+    },
+    "SCN5": {
+      "demo": "DEVICE",
+      "workflow_name": "Firmware Update Campaign",
+      "description": "Validate device and firmware campaign eligibility and coordinate update-related service actions.",
+      "execution_groups": [
+        {
+          "group_id": "SCN5_G1",
+          "mode": "parallel",
+          "agents": [
+            {"agent_id": "M1", "demo": "DEVICE"},
+            {"agent_id": "M3", "demo": "DEVICE"},
+            {"agent_id": "S1", "demo": "SHARED"}
+          ]
+        },
+        {
+          "group_id": "SCN5_G2",
+          "mode": "parallel",
+          "agents": [
+            {"agent_id": "M2", "demo": "DEVICE"},
+            {"agent_id": "M4", "demo": "DEVICE"},
+            {"agent_id": "M6", "demo": "DEVICE"}
+          ]
+        },
+        {
+          "group_id": "SCN5_G3",
+          "mode": "sequential",
+          "agents": [
+            {"agent_id": "H4", "demo": "CARE"},
+            {"agent_id": "M5", "demo": "DEVICE"}
+          ]
+        }
+      ]
+    }
+  },
+  "conditional_shared_services": {
+    "C3": {
+      "demo": "SHARED",
+      "component": "Policy / Guardrail",
+      "invoke_when": [
+        "A proposed action must be checked against safety, policy or permissions.",
+        "Protected fields or restricted operations are involved."
+      ]
+    },
+    "C4": {
+      "demo": "SHARED",
+      "component": "Memory",
+      "invoke_when": [
+        "Relevant prior case state or previous outcomes are needed.",
+        "The workflow needs context to avoid repeated work."
+      ]
+    },
+    "C5": {
+      "demo": "SHARED",
+      "component": "Human-in-the-loop Gateway",
+      "invoke_when": [
+        "The applicable policy requires human approval.",
+        "An action requires human review, rejection or editing."
+      ]
+    },
+    "C6": {
+      "demo": "SHARED",
+      "component": "Audit",
+      "invoke_when": [
+        "An agent decision, approval, rejection or data change must be recorded."
+      ]
+    },
+    "S5": {
+      "demo": "SHARED",
+      "component": "Explanation Agent",
+      "invoke_when": [
+        "A user or downstream component requests a plain-language explanation of a flag or recommendation."
+      ]
+    },
+    "S6": {
+      "demo": "SHARED",
+      "component": "Operations Copilot and Briefing Agent",
+      "invoke_when": [
+        "The request is an operational question or briefing request rather than one of the five scenario workflows."
+      ]
+    }
+  },
+  "configuration_status": "PROPOSED_PENDING_TEAM_VALIDATION"
+}

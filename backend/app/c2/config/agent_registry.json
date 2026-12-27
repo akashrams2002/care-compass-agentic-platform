@@ -1,0 +1,206 @@
+﻿
+{
+  "agents": [
+    {
+      "demo": "CARE",
+      "agent_id": "H4",
+      "component": "Eligibility and Policy Agent",
+      "component_type": "Function",
+      "responsibility": "Determines which care actions are permitted based on care-plan tier, encounter type and escalation thresholds."
+    },
+    {
+      "demo": "CARE",
+      "agent_id": "H1",
+      "component": "Patient Risk Agent",
+      "component_type": "Function",
+      "responsibility": "Combines clinical acuity, readmission, risk register, supply and device risks into an overall patient risk tier."
+    },
+    {
+      "demo": "CARE",
+      "agent_id": "H2",
+      "component": "Adherence Agent",
+      "component_type": "Function",
+      "responsibility": "Identifies overdue or missed sessions and declining adherence trends."
+    },
+    {
+      "demo": "CARE",
+      "agent_id": "S4",
+      "component": "Resilience Agent",
+      "component_type": "Function",
+      "responsibility": "Connects disruption alerts with affected hospitals, shipments and patients; tracks response and recovery."
+    },
+    {
+      "demo": "CARE",
+      "agent_id": "H3",
+      "component": "Device-at-Home Agent",
+      "component_type": "Function",
+      "responsibility": "Identifies home-care patients whose devices have open alarms, poor health status or open service tickets."
+    },
+    {
+      "demo": "CARE",
+      "agent_id": "S3",
+      "component": "Geospatial Agent",
+      "component_type": "Function",
+      "responsibility": "Provides distance, travel time and geographic context for care and operational decisions."
+    },
+    {
+      "demo": "CARE",
+      "agent_id": "H6",
+      "component": "Nurse Matching and Scheduling Agent",
+      "component_type": "Function",
+      "responsibility": "Matches nurses using capacity, load, specialty, shift, distance and existing assignments; calculates ETA and escalates non-response."
+    },
+    {
+      "demo": "CARE",
+      "agent_id": "H5",
+      "component": "Care Coordination Agent",
+      "component_type": "AI Agent",
+      "responsibility": "Recommends the next care intervention (outreach, visit, teleconsult, refill or equipment service) while avoiding duplicate open interventions."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "M1",
+      "component": "Asset Identity Agent",
+      "component_type": "Function",
+      "responsibility": "Resolves device identity, model, hospital, status and maintenance details into an asset profile."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "M2",
+      "component": "Alarm and Health Agent",
+      "component_type": "Function",
+      "responsibility": "Evaluates current device condition and telemetry; trends alarms and detects anomalies such as out-of-range temperature or battery."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "M4",
+      "component": "Failure Risk Agent",
+      "component_type": "Function",
+      "responsibility": "Estimates likelihood and impact of device failure and produces a risk score/tier to prioritise action."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "S3",
+      "component": "Geospatial Agent",
+      "component_type": "Function",
+      "responsibility": "Provides location, distance, travel-time and regional exposure context for asset/service decisions."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "M5",
+      "component": "Service Orchestration Agent",
+      "component_type": "AI Agent",
+      "responsibility": "Recommends service action, drafts work order and coordinates technician/parts options; approval rules apply."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "M3",
+      "component": "Recall and Firmware Agent",
+      "component_type": "Function",
+      "responsibility": "Matches devices against recalls and firmware campaigns and reports relevant device-level action."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "M6",
+      "component": "SLA and Evidence Agent",
+      "component_type": "Function",
+      "responsibility": "Uses rule-based logic for SLA calculations, deadline monitoring, breach detection and tracking; AI is used selectively to interpret service/outcome evidence and support contextual closure summaries."
+    },
+    {
+      "demo": "SHARED",
+      "agent_id": "C3",
+      "component": "Policy / Guardrail",
+      "component_type": "Shared Service",
+      "responsibility": "Enforces safety, policy, permissions and protected-field rules."
+    },
+    {
+      "demo": "SHARED",
+      "agent_id": "C4",
+      "component": "Memory",
+      "component_type": "Shared Service",
+      "responsibility": "Stores and retrieves relevant case state and prior outcomes to avoid repeated work."
+    },
+    {
+      "demo": "SHARED",
+      "agent_id": "C5",
+      "component": "Human-in-the-loop Gateway",
+      "component_type": "Shared Service",
+      "responsibility": "Routes proposed actions to a human for approve, reject or edit and records the decision."
+    },
+    {
+      "demo": "SHARED",
+      "agent_id": "C6",
+      "component": "Audit",
+      "component_type": "Shared Service",
+      "responsibility": "Records agent activity, decisions and data changes in an append-only audit trail."
+    },
+    {
+      "demo": "SHARED",
+      "agent_id": "S1",
+      "component": "Data Quality Agent",
+      "component_type": "Function",
+      "responsibility": "Validates linked IDs, consistency of statuses and dates, and other data-quality issues."
+    },
+    {
+      "demo": "SHARED",
+      "agent_id": "S6",
+      "component": "Operations Copilot and Briefing Agent",
+      "component_type": "AI Agent",
+      "responsibility": "Answers operational questions and creates briefings by accessing approved tools and information."
+    },
+    {
+      "demo": "SHARED",
+      "agent_id": "S2",
+      "component": "Supply Continuity Agent",
+      "component_type": "Function",
+      "responsibility": "Calculates supply remaining and delivery timing, identifies dependent patients and finds alternate stock; reusable by CARE and, where applicable, DEVICE workflows."
+    },
+    {
+      "demo": "SHARED",
+      "agent_id": "S5",
+      "component": "Explanation Agent",
+      "component_type": "AI Agent",
+      "responsibility": "Explains the reason for a flag or recommendation in plain language and references supporting evidence IDs; reusable across CARE and DEVICE workflows."
+    }
+  ],
+  "future_scope": [
+    {
+      "demo": "CARE",
+      "component": "Ambient Clinical Documentation",
+      "component_type": "Future Scope",
+      "agent_id": null,
+      "responsibility": "Reserved for future scope; functionality and mapping not finalized."
+    }
+  ],
+  "orchestration_components": [
+    {
+      "demo": "CARE",
+      "agent_id": "C1",
+      "component": "Router",
+      "component_type": "AI Agent",
+      "responsibility": "Classifies the event or query and selects the relevant solution and agent chain."
+    },
+    {
+      "demo": "CARE",
+      "agent_id": "C2",
+      "component": "Supervisor",
+      "component_type": "Function",
+      "responsibility": "Runs the agent chain, manages parallel tasks, merges results, handles retries and sequence."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "C1",
+      "component": "Router",
+      "component_type": "AI Agent",
+      "responsibility": "Classifies the event or query and selects the relevant solution and agent chain."
+    },
+    {
+      "demo": "DEVICE",
+      "agent_id": "C2",
+      "component": "Supervisor",
+      "component_type": "Function",
+      "responsibility": "Runs the agent chain, manages parallel tasks, merges results, handles retries and sequence."
+    }
+  ]
+}
+

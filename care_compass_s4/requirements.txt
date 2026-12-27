@@ -1,0 +1,8 @@
+langgraph
+langchain-core
+pydantic
+pydantic-settings
+python-dotenv
+pytest
+pytest-asyncio
+httpx

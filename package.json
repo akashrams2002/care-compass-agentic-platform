@@ -1,0 +1,38 @@
+{
+  "name": "care-compass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/vite.mjs dev",
+    "build": "node scripts/vite.mjs build",
+    "preview": "node scripts/vite.mjs preview",
+    "api:dev": "npm --prefix server run dev",
+    "api:start": "npm --prefix server start",
+    "local": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\local.ps1 -Mode Start",
+    "local:stop": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\local.ps1 -Mode Stop",
+    "local:check": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\local.ps1 -Mode Check",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.9"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}

@@ -1,0 +1,152 @@
+
+{
+  "workflows": [
+    {
+      "workflow_id": "SCN1",
+      "workflow_name": "Storm Disruption",
+      "intents": [
+        "investigate_and_coordinate_supply_disruption",
+        "report_supply_disruption",
+        "storm_disruption",
+        "report_shipment_disruption",
+        "assess_supply_impact",
+        "investigate_supply_chain_disruption"
+      ],
+      "start_point": "patient_supply_plan.patient_id",
+      "patient_or_device_link": "shipment_patient_allocation.patient_id",
+      "relationship_chain": [
+        "shipment_patient_allocation.shipment_id -> logistics_shipments.shipment_id",
+        "logistics_shipments.distribution_center_id -> distribution_centers.distribution_center_id",
+        "resilience_alerts.related_shipment_id -> logistics_shipments.shipment_id",
+        "shipment_events.shipment_id -> logistics_shipments.shipment_id"
+      ],
+      "expected_business_flow": "Patient has 2 days of supply; impacted origin DC is replaced with alternate DC; shipment is rerouted and delivered.",
+      "resources": [
+        "patient_supply_plan",
+        "shipment_patient_allocation",
+        "logistics_shipments",
+        "distribution_centers",
+        "resilience_alerts",
+        "shipment_events"
+      ]
+    },
+    {
+      "workflow_id": "SCN2",
+      "workflow_name": "Missed Therapy",
+      "intents": [
+        "report_missed_sessions",
+        "manage_missed_sessions",
+        "manage_missed_therapy_sessions",
+        "identify_missed_sessions_and_follow_up",
+        "identify_missed_sessions",
+        "review_therapy_history",
+        "check_adherence_and_arrange_intervention",
+        "missed_appointment_notification",
+        "missed_appointments_notification",
+        "missed_therapy_session",
+        "missed_therapy",
+        "manage_missed_sessions_and_arrange_intervention",
+        "missed_appointments_inquiry",
+        "investigate therapy attendance and coordinate care intervention",
+        "investigate_therapy_attendance_and_coordinate_care_intervention",
+        "investigate_attendance_and_coordinate_care"
+      ],
+      "start_point": "therapy_sessions.patient_id",
+      "patient_or_device_link": "nurse_patient_assignment.patient_id",
+      "relationship_chain": [
+        "therapy_sessions.therapy_episode_id -> therapy_episodes",
+        "nurse_patient_assignment.nurse_id -> nurses",
+        "intervention_cases.patient_id -> patients"
+      ],
+      "expected_business_flow": "Missed session is recorded; old assignment is deactivated; replacement nurse assignment and completed intervention are recorded.",
+      "resources": [
+        "therapy_sessions",
+        "therapy_episodes",
+        "nurse_patient_assignment",
+        "nurses",
+        "intervention_cases"
+      ]
+    },
+    {
+      "workflow_id": "SCN3",
+      "workflow_name": "Device Failure",
+      "intents": [
+        "report_device_issue",
+        "report_device_failure",
+        "report_device_malfunction",
+        "manage_device_failure",
+        "device_failure",
+        "investigate_device_failure",
+        "investigate_device_failure_and_arrange_service"
+      ],
+      "start_point": "medical_devices.device_id",
+      "patient_or_device_link": "device_alarms.device_id",
+      "relationship_chain": [
+        "device_alarms.ticket_id -> service_tickets.ticket_id",
+        "service_tickets.assigned_technician_id -> technician_master",
+        "work_orders.ticket_id -> service_tickets"
+      ],
+      "expected_business_flow": "Device health degrades; alarm opens a service ticket; technician closes work order after repair.",
+      "resources": [
+        "medical_devices",
+        "device_alarms",
+        "service_tickets",
+        "technician_master",
+        "work_orders"
+      ]
+    },
+    {
+      "workflow_id": "SCN4",
+      "workflow_name": "Device Recall",
+      "intents": [
+        "identify_device_recall",
+        "identify_device_recall_impact",
+        "manage_device_recall",
+        "identify_affected_patients",
+        "identify_affected_patients_medical_device_recall",
+        "device_recall"
+      ],
+      "start_point": "recall_cases.device_id",
+      "patient_or_device_link": "device_patient_assignment.device_id",
+      "relationship_chain": [
+        "device_patient_assignment.patient_id -> patients",
+        "risk_register.patient_id -> patients",
+        "intervention_cases.patient_id -> patients",
+        "work_orders.ticket_id -> service_tickets"
+      ],
+      "expected_business_flow": "Affected device is linked to a patient; critical risk and intervention are created; recall work order is closed.",
+      "resources": [
+        "recall_cases",
+        "device_patient_assignment",
+        "patients",
+        "risk_register",
+        "intervention_cases",
+        "work_orders"
+      ]
+    },
+    {
+      "workflow_id": "SCN5",
+      "workflow_name": "Firmware Update Campaign",
+      "intents": [
+        "start_firmware_update_campaign",
+        "firmware_update",
+        "coordinate_firmware_update",
+        "coordinate_firmware_update_campaign",
+        "check_firmware_update"
+      ],
+      "start_point": "firmware_campaigns.campaign_id",
+      "patient_or_device_link": "firmware_execution.campaign_id",
+      "relationship_chain": [
+        "firmware_execution.device_id -> medical_devices.device_id",
+        "audit_log.entity_id -> firmware_execution.execution_id"
+      ],
+      "expected_business_flow": "Exactly 20 devices are selected and each has one execution result and audit entry.",
+      "resources": [
+        "firmware_campaigns",
+        "firmware_execution",
+        "medical_devices",
+        "audit_log"
+      ]
+    }
+  ]
+}

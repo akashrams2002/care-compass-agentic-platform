@@ -1,0 +1,66 @@
+
+{
+  "request_id": "REQ-CARE-001",
+  "explanation_id": "EXP-CARE-001",
+  "domain": "CARE",
+
+  "source_agent": {
+    "agent_id": "H1",
+    "agent_name": "Patient Risk Agent"
+  },
+
+  "decision": {
+    "decision_id": "DEC-CARE-001",
+    "decision_type": "risk_assessment",
+    "decision_label": "Patient Risk Classification",
+    "decision_value": "HIGH"
+  },
+
+  "contributing_factors": [
+    {
+      "factor_id": "F001",
+      "description": "Elevated clinical acuity",
+      "value": "HIGH",
+      "evidence_ids": ["EV001"]
+    },
+    {
+      "factor_id": "F002",
+      "description": "Elevated readmission risk",
+      "value": "ELEVATED",
+      "evidence_ids": ["EV002"]
+    }
+  ],
+
+  "evidence": [
+    {
+      "evidence_id": "EV001",
+      "source_id": "SRC001",
+      "source_type": "clinical_record",
+      "description": "Clinical acuity assessment"
+    },
+    {
+      "evidence_id": "EV002",
+      "source_id": "SRC002",
+      "source_type": "risk_record",
+      "description": "Readmission risk assessment"
+    }
+  ],
+
+  "confidence": {
+    "score": 0.91,
+    "level": "HIGH",
+    "explanation": "Illustrative confidence metadata"
+  },
+
+  "warnings": [],
+
+  "user_context": {
+    "user_role": "operator",
+    "language": "en"
+  },
+
+  "caller": {
+    "component_id": "C2",
+    "request_purpose": "Explain patient risk classification"
+  }
+}

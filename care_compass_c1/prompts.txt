@@ -1,0 +1,14 @@
+SCN1:
+A severe storm has disrupted the supply shipment. Identify the affected patients and assess the impact on medical supply availability.
+
+SCN2:
+A patient has missed multiple scheduled therapy sessions. Identify the missed sessions, review the patient's therapy history, and arrange an appropriate nurse intervention.
+
+SCN3:
+A medical device has malfunctioned and generated an alarm. Analyse the device issue, identify the assigned technician, and initiate the necessary repair work order.
+
+SCN4:
+A medical device has been recalled. Identify all patients currently using the affected device, assess their risk, and initiate the required patient interventions.
+
+SCN5:
+Start a firmware update campaign for eligible medical devices. Validate device eligibility, plan the campaign, record firmware execution results, and maintain the audit records.

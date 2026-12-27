@@ -1,0 +1,113 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!**/.env.example
+!**/.env.*.example
+**/.env.local
+**/.env.*.local
+**/.npmrc
+!**/.npmrc.example
+
+# Local databases, database exports and backups
+.local/
+**/.local/
+pgdata/
+postgres-data/
+postgresql-data/
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.wal
+
+# Dependency and generated output
+node_modules/
+**/node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+**/test-results/
+*.tsbuildinfo
+
+# Python virtual environments and generated files
+.venv/
+.venv*/
+venv/
+**/.venv/
+**/.venv*/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and local runtime state
+*.log
+logs/
+**/logs/
+*.pid
+*.sock
+*.state.json
+
+# Private keys, certificates and machine-specific settings
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Data exports and uploads must be reviewed before being added
+exports/
+**/exports/
+uploads/
+**/uploads/
+
+# Unreviewed spreadsheets and sample patient/workbook data
+*.xlsx
+*.xls
+*.csv
+*.parquet
+**/src/data/workbook-sample.json
+
+# Internal baseline notes may contain demo credentials
+BASELINE_PROTECTED.md
+**/BASELINE_PROTECTED.md
+
+# Obsolete copied feature worktrees (canonical modules are in the repository root)
+CCom1-feature-*/
+
+# Local recovery reports expose machine/database-specific details
+POSTGRES_RECOVERY_VERIFICATION.md
+POSTGRES_ROOT_CAUSE_REPORT.md
+
+# Generated agent artifacts and unreviewed exports
+output/
+outputs/
+**/output/
+**/outputs/
+server/data/
+
+# Local-only publication review artifacts (not part of proposed public commit)
+PUBLICATION_SECURITY_AUDIT.md
+PUBLICATION_MANIFEST.txt
+
+# Editor and dependency-file backup copies
+*.backup-*
+*.orig
+*.rej
+*~
